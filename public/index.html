@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>The Museum Is Leaking</title><link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+<!-- online -->
+<link rel="modulepreload" href="./src/app.mjs">
+<link rel="modulepreload" href="./src/director.mjs">
+<link rel="modulepreload" href="./src/view.mjs">
+<link rel="modulepreload" href="./vendor/three.module.js">
+<link rel="preload" as="image" href="./art/venus.webp">
+<link rel="preload" as="image" href="./art/tresses.webp">
+<link rel="preload" as="image" href="./art/teak.webp">
+<link rel="preload" as="image" href="./art/yacht.webp">
+<link rel="preload" as="image" href="./art/compass.webp">
+<link rel="preload" as="image" href="./art/storm.webp">
+<!-- /online -->
+</head>
+<body>
+<canvas aria-label="Drag sideways to tilt the seascape. Release to sail." tabindex="0"></canvas>
+<div class="shade"></div>
+<section id="loading"><div><h1>The Museum Is Leaking</h1><p>Opening the gallery</p><progress id="progressArt" aria-label="Opening the gallery" max="1" value="0"></progress></div></section>
+<p id="preparing" role="status" hidden></p>
+<button id="pause" hidden>Paused · Resume</button>
+<div id="hud" hidden>
+  <div class="top">
+    <div id="goal"><span id="number"></span><span id="objective"></span></div>
+    <nav>
+      <button id="audio" title="Toggle sound (M)">Enable sound</button>
+      <button id="explore" title="Explore the gallery (G) or see Paris (C)">Explore</button>
+      <button id="logbook" hidden title="View your paintings (K)">Your paintings</button>
+      <button id="lens" title="Show live currents and the boat’s path (L)" aria-pressed="false">Currents</button>
+      <button id="view" title="Change camera (V)">Overview</button>
+      <button id="reset" title="Reset (R)">Reset</button>
+    </nav>
+  </div>
+  <aside id="readout" hidden>
+    <small>Surface current</small>
+    <output></output>
+    <div><i data-name="Tempest"></i><i data-name="Polar"></i><i data-name="Gold"></i><i data-name="Moon"></i></div>
+    <span>Water · Ice · Gold · Moon</span>
+    <p>Solid trail · Dotted heading</p>
+    <button id="compareMap">Compare liquids</button>
+  </aside>
+  <div id="divert" hidden>
+    <nav id="jets" aria-label="Adjust flowing paintings"></nav>
+    <span id="courseTip">Drag to tilt · Tap to reroute</span>
+  </div>
+  <button id="maneuver" hidden></button>
+  <button id="seineEntry" title="Sail the Seine (5)" hidden><span aria-hidden="true">V</span>Sail the Seine</button>
+  <div class="foot">
+    <div id="finale" hidden><small>The fifth passage</small><h1>Paris, after midnight</h1><p id="tally"></p><button id="routes" hidden>View your paintings</button> <button id="repeat">Sail again</button></div>
+    <div id="tour" hidden><h1>In the gallery</h1><p>Drag to orbit · Choose a painting or a window</p></div>
+    <div id="rudder" hidden><span id="courseName"></span><p id="advice"></p><small id="trial" hidden></small></div>
+    <div id="intro"><h1>The Museum Is Leaking</h1><p>Drag to tilt the frame <i>·</i> Release to sail</p>
+      <nav id="startActions" aria-label="Voyages">
+        <button id="save" title="Play the opening rescue (Enter)">Save Marin</button>
+        <button id="watch" title="Watch the whole voyage (J)">Watch a run</button>
+        <button id="compare" title="Sail the same course with gold and water (I)">Compare liquids</button>
+      </nav>
+    </div>
+    <div id="rescue" hidden>
+      <span id="story"></span><p id="storyNote"></p>
+      <button id="catch" hidden>Tip the blue painting</button>
+    </div>
+    <button id="helm" hidden title="Take the helm (Enter)">Take the helm</button>
+    <div id="aim" hidden><p id="angle"></p><p>Release to sail</p></div>
+
+  </div>
+  <div id="collection">
+   <div id="label"><span id="name"></span><small id="hint"></small></div>
+   <nav id="paintings" aria-label="Choose painting"></nav>
+  </div>
+  <div id="haul" hidden>
+    <div id="cameo" hidden aria-hidden="true"><img alt=""><span><img alt=""></span></div>
+    <span id="count"></span><div id="progress"><div></div></div></div>
+  <span id="fps" hidden></span>
+  <pre id="stats" hidden></pre>
+</div>
+<section id="experiment" hidden aria-label="Compare liquids">
+  <header><div><small>Current study &nbsp; / &nbsp; III → IV</small><h1>Gold against water</h1></div><button id="leaveLab">Return</button></header>
+  <div id="reading"><output id="separation"></output><p id="difference"></p>
+    <div id="sample" hidden><div id="parts"><i></i><i></i><i></i><i></i></div><span id="ingredients"></span></div>
+  </div>
+  <footer>
+    <div id="liquidKeys" role="group" aria-label="Follow a boat">
+      <button id="goldRun" aria-pressed="true">Liquid gold</button><button id="waterRun" aria-pressed="false">Water</button>
+    </div>
+    <p id="recipe">Same helm and jets. Only the gold is replaced with water.</p>
+    <div id="timeKeys"><button id="hold">Pause</button><button id="isolate" title="Replay and pause where gold meets the lunar current">Inspect mix</button><button id="againLab">Replay</button></div>
+  </footer>
+</section>
+<section id="album" hidden aria-label="Your paintings">
+  <header><span>Your voyage in gold</span><button id="resumeRoute">Return</button></header>
+  <footer>
+    <button id="prevRoute" aria-label="Previous painting">←</button>
+    <div aria-live="polite"><h1 id="routeName"></h1><p id="routeCount"></p></div>
+    <button id="nextRoute" aria-label="Next painting">→</button>
+  </footer>
+</section>
+<script type="module" src="./src/app.mjs"></script>
+</body></html>

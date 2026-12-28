@@ -1,0 +1,33 @@
+# Local recordings, test output and working files
+/review/
+/originals/
+/Showcase.html
+/README.local.md
+/The Museum Is Leaking - Voyage.html
+*.zip
+*.mp4
+*.webm
+*.pcm
+*.f32
+*.log
+
+# Only publish production notes and reproducible film scripts.
+/Competition/*
+!/Competition/*.mjs
+!/Competition/edit.html
+/Competition/playback-test.mjs
+/notes/*
+!/notes/PROMPTS.md
+!/notes/BUILD.md
+
+# Development environment
+.DS_Store
+node_modules/
+__pycache__/
+.env
+.env.*
+.dev.vars*
+.wrangler/
+*.key
+*.pem
+*.p12

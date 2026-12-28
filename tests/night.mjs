@@ -1,0 +1,48 @@
+import {boot} from './browser.mjs'
+import assert from 'node:assert/strict'
+const prefix='review/'+(process.argv[2]||'night')+'-'
+const {browser,page}=await boot(1440,810)
+const shot=async(name)=>page.screenshot({path:prefix+name+'.jpg',quality:95})
+const tick=n=>page.evaluate(n=>check.advance(n),n)
+const press=k=>page.keyboard.press(k)
+const view=()=>page.locator('#view').click()
+const errors=[]
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,400))})
+page.on('pageerror',e=>errors.push(String(e).slice(0,400)))
+try{
+ await shot('hero')
+ await press('c')
+ await tick(0)
+ await shot('tower')
+ await page.waitForFunction(()=>check.info().ready)
+ for(const [label,frames] of [['drive',156],['boat',134]]){
+   await tick(frames);await shot(label)
+ }
+ assert.equal(await page.locator('#objective').textContent(),'The Eiffel Tower')
+ await view();await tick(10);await shot('rail')
+ await tick(135);await shot('train')
+ await view();await tick(4);await shot('river')
+ await tick(170);await shot('quai')
+ await press('Escape')
+ assert.equal((await tick(0)).state,'aim')
+ await press('g');await tick(1);await shot('gallery')
+ await page.evaluate(()=>check.setTour({yaw:-Math.PI/2,pitch:.21,range:5,x:5.6,z:1.78}))
+ await page.mouse.click(720,405);await tick(2)
+ assert.equal(await page.locator('#objective').textContent(),'The Eiffel Tower')
+ await page.mouse.wheel(0,-308);await tick(3);await shot('zoom')
+ await press('Escape')
+ await press('Space');await tick(68)
+ const before=await tick(0)
+ await press('c')
+ const after=await tick(60)
+ assert.deepEqual(before.boat,after.boat)
+ await press('Escape')
+ const resumed=await tick(5)
+ assert.notDeepEqual(resumed.boat,after.boat)
+ await page.setViewportSize({width:390,height:844})
+ await press('r');await press('c');await tick(60);await shot('portrait')
+ await view();await tick(327);await shot('ptrain')
+ await view();await tick(285);await shot('pquai')
+ assert.deepEqual(errors,[])
+ console.log('Three city views, window selection, camera zoom, launch, tour and resume passed.')
+}finally{await browser.close()}
